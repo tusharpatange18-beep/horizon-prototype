@@ -1,0 +1,14 @@
+# Secrets and private challenge files: never commit
+.env
+.streamlit/secrets.toml
+docs/
+
+# Our own preparation for the call: private
+QA_SHEET.md
+
+# Built from the XML by load_data.py, so no need to commit
+horizon.db
+
+# Python cache
+__pycache__/
+.pytest_cache/
