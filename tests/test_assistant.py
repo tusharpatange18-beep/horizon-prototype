@@ -412,3 +412,15 @@ def test_real_call_model_sends_the_enum_request(monkeypatch):
                                  "response_schema": {"type": "STRING", "enum": ["bank", "none"]}}
     assert sent[0]["model"] == "gemini-x"
 
+
+def test_what_to_share_says_needs_strengths_and_worries(numbers):
+    result = assistant.button_answer("owner", "what_to_share", numbers, "en", owner_view(numbers))
+    assert "the lender still needs: Sales, Unpaid bills, Existing loan, Costs and profit, Bank balance." in result["text"]
+    assert "4.86 times from profit and 2.23 times from cash" in result["text"]
+    assert "₹66.91 lakh in the bank" in result["text"]
+    assert "₹12.36 lakh unpaid for more than 60 days, the bank below zero on 39 days" in result["text"]
+    assert "top 3 customers are 47.9% of sales" in result["text"]
+    everything = sharing.lender_view(numbers, sharing.GROUPS, "")
+    shared_all = assistant.button_answer("owner", "what_to_share", numbers, "en", everything)
+    assert "still needs: nothing more (customer names are optional)." in shared_all["text"]
+

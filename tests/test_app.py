@@ -406,7 +406,8 @@ def test_owner_statement_is_plain_text_not_markdown():
 
 def test_all_seven_warnings_when_everything_is_shared():
     at = lender_app(sharing.GROUPS)
-    assert len(at.warning) == 7
+    assert len(at.warning) == 8  # the 7 warnings + the list of raised warnings at the top of the summary
+    assert at.warning[0].value.startswith("Warnings raised: Customers not paying but still sent goods; ")
     text = screen_text(at)
     assert "The capital account is in the name of Rajesh Mehta; the applicant is Mr. Kulkarni." in text
     assert "debits are bigger than credits by ₹16,58,600.00" in text
@@ -441,7 +442,7 @@ def test_decision_is_recorded_by_a_person():
     at.button(key="decide_Decline").click().run()
     assert at.success[-1].value == "Decision recorded by the credit officer: Decline"
     at.button(key="decide_Approve with conditions").click().run()
-    assert len(at.warning) == 8  # 7 warnings + 'please write the conditions'
+    assert len(at.warning) == 9  # summary list + 7 warnings + 'please write the conditions'
 
 
 # %% Requests: lender asks, owner decides
@@ -604,4 +605,13 @@ def test_lender_answer_is_removed_when_names_are_switched_off():
     at.get_by_key("screen").set_value("lender").run()
     for name in CUSTOMER_NAMES:
         assert name not in screen_text(at), name
+
+
+def test_lender_screen_fixes_before_submission():
+    at = lender_app(sharing.GROUPS)
+    text = screen_text(at)
+    assert "other months 22 each." in text  # not "22 to 22"
+    assert "42.9" in table_text(at) and "42.9000" not in table_text(at)  # days to pay, as calculated
+    assert "Do opening balances add up?" in all_markdown(at)  # a question, not a claim
+    assert "Opening balances add up" not in all_markdown(at)
 

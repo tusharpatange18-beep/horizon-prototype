@@ -502,8 +502,22 @@ def summary_warnings(view):
             st.caption(str(not_available) + " checks need data the owner has not shared (see Warnings below)")
 
 
+def raised_warning_names(view):
+    """The headings of the warnings that are shared and raised, e.g. 'Bank balance below zero'."""
+    names = []
+    for key in sharing.WARNING_KEYS:
+        item = view["items"][key]
+        if item["shown"] and item["data"]["active"]:
+            heading = item_label(key, "en").replace("Check: ", "")
+            names.append(heading[0].upper() + heading[1:])  # first letter as a capital
+    return names
+
+
 def show_lender_summary(view):
     st.subheader("Summary")
+    raised = raised_warning_names(view)
+    if len(raised) > 0:  # the raised warnings first, so they are seen in the first minute
+        st.warning("Warnings raised: " + "; ".join(raised) + ". Details under Warnings below.")
     first_row = st.columns(3)
     with first_row[0]:
         summary_repayment(view)
@@ -560,9 +574,11 @@ def lender_drop_lines(facts):
     """The June and July facts in the lender's words (third person, full rupees)."""
     lines = ["June " + words.rupees(facts["june"]["value"]) + ", July " + words.rupees(facts["july"]["value"])
              + "; the other 10 months averaged " + words.rupees(facts["other_months_average"]["value"]) + "."]
+    other_bills = str(facts["other_bills_lowest"]) + " to " + str(facts["other_bills_highest"])
+    if facts["other_bills_lowest"] == facts["other_bills_highest"]:  # every other month had the same count
+        other_bills = str(facts["other_bills_lowest"]) + " each"
     lines.append("Sales bills: " + str(facts["june_bills"]) + " in June, " + str(facts["july_bills"])
-                 + " in July; other months " + str(facts["other_bills_lowest"]) + " to "
-                 + str(facts["other_bills_highest"]) + ".")
+                 + " in July; other months " + other_bills + ".")
     customers = facts["customers"]
     lines.append(str(customers["bought_every_month"]) + " of " + str(customers["customers"])
                  + " customers bought in both months; " + str(customers["bought_less"]) + " bought less than usual.")
@@ -648,7 +664,7 @@ def show_top3_details(view):
         rows = []
         for row in data(view, "top3_payment"):
             rows.append({"Customer": row["customer"],
-                         "Average days to pay": row["days_to_pay"]["value"],
+                         "Average days to pay": str(row["days_to_pay"]["value"]),  # text, so 42.9 not 42.9000
                          "Unpaid now": words.rupees(row["unpaid"]["value"]),
                          "Unpaid > " + str(metrics.SETTINGS["overdue_days"]) + " days": words.rupees(row["overdue"]["value"])})
         st.table(rows, hide_index=True, alt="How quickly the three biggest customers pay their bills")

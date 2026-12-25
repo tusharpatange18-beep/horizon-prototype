@@ -219,8 +219,53 @@ def owner_what_to_share(view, language):
     rows = [row(words.say("ai_row_items_seen", language), str(seen), []),
             row(words.say("ai_row_items_total", language), str(len(sharing.NEEDS)), []),
             row(words.say("ai_row_warnings_seen", language), str(len(warnings_seen)), [])]
-    fill = {"shown": seen, "total": len(sharing.NEEDS), "warnings": len(warnings_seen)}
+    fill = {"shown": seen, "total": len(sharing.NEEDS), "warnings": len(warnings_seen),
+            "needs": lender_needs(view, language)}
     return {"rows": rows + warnings_seen, "fill": fill, "missing": []}
+
+
+def lender_needs(view, language):
+    """The groups the lender still needs to judge the loan (names are optional), in his language."""
+    names = []
+    for group in sharing.GROUPS:
+        if group != "customer_names" and group not in view["shared"]:
+            names.append(words.say("group_" + group, language))
+    if len(names) == 0:
+        return words.say("ai_needs_nothing", language)
+    return ", ".join(names)
+
+
+def strengths_and_worries(numbers, language):
+    """What his own books say: strengths and worries, every figure calculated by code."""
+    days = metrics.SETTINGS["overdue_days"]
+    dscr = numbers["dscr"]
+    cash_dscr = numbers["cash_dscr"]
+    bank = numbers["bank"]
+    overdue = numbers["overdue"]
+    below = numbers["days_below_zero"]
+    top3 = numbers["top3_customers"]["share"]
+    rows = [row(words.say("ai_row_dscr", language), str(dscr["value"]), dscr["vouchers"]),
+            row(words.say("ai_row_cash_dscr", language), str(cash_dscr["value"]), cash_dscr["vouchers"]),
+            row(words.say("bank_label", language), words.lakh(bank["value"], language), bank["vouchers"]),
+            row(words.say("ai_row_overdue", language).replace("{days}", str(days)),
+                words.lakh(overdue["value"], language), overdue["vouchers"]),
+            row(words.say("ai_row_days_below", language), str(below["value"]), below["vouchers"]),
+            row(words.say("ai_row_top3", language), str(top3["value"]) + "%", top3["vouchers"])]
+    fill = {"dscr": dscr["value"], "cash_dscr": cash_dscr["value"], "bank": words.lakh(bank["value"], language),
+            "overdue": words.lakh(overdue["value"], language), "days": days, "below": below["value"],
+            "top3": str(top3["value"]) + "%"}
+    return rows, fill
+
+
+def owner_share_advice(numbers, view, language):
+    """'What should I share, and what does it say about me?': what the lender sees and needs,
+    then the strengths and worries in his books."""
+    result = owner_what_to_share(view, language)
+    rows, fill = strengths_and_worries(numbers, language)
+    for name in fill:
+        result["fill"][name] = fill[name]
+    result["rows"] = result["rows"] + rows
+    return result
 
 
 def run_owner_tool(name, numbers, language, view):
@@ -232,7 +277,7 @@ def run_owner_tool(name, numbers, language, view):
     if name == "sales_drop":
         return owner_sales_drop(numbers, language)
     if name == "what_to_share":
-        return owner_what_to_share(view, language)
+        return owner_share_advice(numbers, view, language)
     return owner_bank(numbers, language)  # the only name left on the list is "bank"
 
 
