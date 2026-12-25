@@ -1,10 +1,8 @@
 # THINKING
 
-> DELETE BEFORE SUBMITTING: this is an AI draft. Rewrite it in your own words and fill every [BRACKET].
-
 ## 1. Credit note: Shree Ganesh Polymers, ₹45 lakh machine loan
 
-**Recommendation:** [CONFIRM OR CHANGE] Do not sanction yet. The business can likely carry the loan, but the books cannot be relied on until the conditions below are met.
+**Recommendation:** Do not sanction yet. The business can likely carry the loan, but the books cannot be relied on until the conditions below are met.
 
 **Request:** ₹45 lakh, assumed 5 years at 11.5%, EMI ₹98,967. Books: 1 Dec 2025 to 30 Nov 2026.
 
@@ -31,7 +29,7 @@
 4. A recovery plan for Sunrise, and no more credit to them until it is paid down.
 5. Machine quotation, the owner's own contribution, and a charge on the machine.
 
-**What would change my mind:** [ONE LINE IN YOUR WORDS]
+**What would change our view:** we would approve if documents explain the owner name, opening balances and PC raw material, and Sunrise starts paying. We would decline if the bank statements do not match the books.
 
 ## 2. AI architecture
 
@@ -57,19 +55,19 @@ flowchart LR
 
 **Access control:** All lender data, including the assistant's, comes from one function, `lender_view`. A figure is shown only if every group used to calculate it is shared, so hidden figures cannot be worked out from shown ones. Customer names can be replaced by aliases. The owner's own words are sent only if he ticks the box. There is no login: the Owner/Lender switch stands in for one.
 
-## 3. Choices [REWRITE IN YOUR WORDS]
+## 3. Choices
 
 **Designed for:** an owner on a phone who is not an accountant (plain words, lakh, three languages), and a credit officer with about 20 minutes (summary first, each number traceable to vouchers).
 
 **Why Python calculates everything:** a wrong number costs more than a less fluent answer.
 
-**Left out:** login and saved data, uploading other Tally files, deciding the loan by AI. [WHY, IN ONE LINE]
+**Left out:** login and saved data, uploading other Tally files, and any loan decision by AI. With one company's file and little time, we put correct numbers and sharing rules first. A login would not change what either screen shows, other Tally files need their own checks, and a person must be accountable for a loan decision.
 
 **Test next:** whether an owner understands the sharing switches; whether a credit officer finds the warnings quickly; live Gemini answers; a second company's Tally file.
 
 ## 4. Who did what
 
-- [NAME 1]: [ONE LINE]
-- [NAME 2]: [ONE LINE]
-- Built together before: [ONE LINE]
-- AI tools used: Claude and Claude Code (chat history attached). [ADD ANY OTHERS]
+- Tushar Patange: planned the project with Claude, directed Claude Code, and published the repo.
+- Akash Rupnar: [WHAT AKASH DID]
+- Built together before: [ONE THING]
+- AI tools used: Claude (planning, review, first draft of this note) and Claude Code (built the app). Chat history attached.

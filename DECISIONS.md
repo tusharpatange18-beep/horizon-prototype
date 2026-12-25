@@ -9,7 +9,7 @@ Design choices we made, the options we compared, and why.
     cash-based figure underneath as a stricter check.
   - B: show DSCR 4.86 (profit) and 2.23 (cash) side by side, each with a one-line label.
 - **Chosen:** B.
-- **Reason:** [TO FILL IN: your own reason, in your words]
+- **Reason:** 4.86 on its own looks very safe, but it counts sales that customers have not paid for yet. 2.23 counts the cash that came in. A lender needs both to see that repayment depends on collecting dues.
 - **Background:** operating profit counts Rs 1.06 crore of sales that customers have not paid yet,
   and is before income tax, drawings and depreciation (none are in the books). The cash version
   uses (yearly cash from the business) / (next 12 months of old loan + 12 new EMIs).
