@@ -30,7 +30,7 @@ The AI key is optional. Without it, the question buttons still work (they use fi
 typed questions show a notice. To turn on typed questions, copy `.env.example` to `.env` and put
 your Gemini API key in it.
 
-Run the tests (158 of them; they never call the real AI):
+Run the tests (160 of them; they never call the real AI):
 
 ```
 python -m pytest
