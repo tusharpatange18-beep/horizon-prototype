@@ -12,3 +12,8 @@ horizon.db
 # Python cache
 __pycache__/
 .pytest_cache/
+
+# Local Python environment (the README creates .venv) and local tool settings
+.venv/
+venv/
+.claude/
